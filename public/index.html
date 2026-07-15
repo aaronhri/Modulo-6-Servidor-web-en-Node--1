@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Netflix API Client</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-light">
+
+  <nav class="navbar navbar-dark bg-danger mb-4 shadow">
+    <div class="container">
+      <span class="navbar-brand mb-0 h1 fw-bold">🎬 NETFLIX API CATALOG</span>
+    </div>
+  </nav>
+
+  <div class="container mb-5">
+    <!-- Panel de Botones Principales -->
+    <div class="row text-center mb-4">
+      <div class="col-md-6 mb-2">
+        <button id="btn-peliculas" class="btn btn-dark btn-lg w-100 fw-bold">🎬 LISTA DE PELÍCULAS</button>
+      </div>
+      <div class="col-md-6 mb-2">
+        <button id="btn-series" class="btn btn-danger btn-lg w-100 fw-bold">📺 LISTA DE SERIES</button>
+      </div>
+    </div>
+
+    <!-- Opciones de Reordenamiento en el DOM -->
+    <div class="card p-3 mb-4 shadow-sm" id="seccion-ordenamiento" style="display: none;">
+      <div class="row align-items-center">
+        <div class="col-md-4">
+          <span class="fw-bold text-secondary">Reordenar lista por:</span>
+        </div>
+        <div class="col-md-8">
+          <div class="btn-group w-100" id="controles-orden">
+            <!-- Los botones de ordenamiento se inyectan dinámicamente según lo cargado -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabla para Mostrar la Lista -->
+    <div class="card shadow-sm p-4 mb-5">
+      <h3 class="fw-bold text-dark mb-3" id="tabla-titulo">Selecciona una categoría</h3>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-dark" id="tabla-cabecera"></thead>
+          <tbody id="tabla-cuerpo">
+            <tr>
+              <td colspan="4" class="text-center text-muted">Haz clic en uno de los botones de arriba para cargar datos.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Sección de Formularios de Agregado -->
+    <div class="row">
+      <!-- Formulario de Películas -->
+      <div class="col-md-6 mb-4">
+        <div class="card p-4 shadow-sm h-100 border-top border-dark border-3">
+          <h4 class="fw-bold mb-3">Agregar Nueva Película</h4>
+          <form id="form-pelicula">
+            <div class="mb-3">
+              <label class="form-label">Nombre de la Película:</label>
+              <input type="text" id="p-nombre" class="form-control" required placeholder="Ej: Interstellar">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Director:</label>
+              <input type="text" id="p-director" class="form-control" required placeholder="Ej: Christopher Nolan">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Año de estreno:</label>
+              <input type="number" id="p-anio" class="form-control" required placeholder="Ej: 2014">
+            </div>
+            <button type="submit" class="btn btn-dark w-100 fw-bold">AGREGAR NUEVA PELÍCULA</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Formulario de Series -->
+      <div class="col-md-6 mb-4">
+        <div class="card p-4 shadow-sm h-100 border-top border-danger border-3">
+          <h4 class="fw-bold mb-3">Agregar Nueva Serie</h4>
+          <form id="form-serie">
+            <div class="mb-3">
+              <label class="form-label">Nombre de la Serie:</label>
+              <input type="text" id="s-nombre" class="form-control" required placeholder="Ej: Stranger Things">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Año de estreno:</label>
+              <input type="number" id="s-anio" class="form-control" required placeholder="Ej: 2016">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Número de Temporadas:</label>
+              <input type="number" id="s-temp" class="form-control" required placeholder="Ej: 4">
+            </div>
+            <button type="submit" class="btn btn-danger w-100 fw-bold">AGREGAR NUEVA SERIE</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/client.js"></script>
+</body>
+</html>
